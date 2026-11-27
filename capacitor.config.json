@@ -2,5 +2,9 @@
   "appId": "com.bwarcade.app",
   "appName": "B&W Arcade",
   "webDir": "dist",
-  "bundledWebRuntime": false
+  "bundledWebRuntime": false,
+  "server": {
+    "url": "https://jee1vk.github.io/bw-arcade/",
+    "cleartext": false
+  }
 }
