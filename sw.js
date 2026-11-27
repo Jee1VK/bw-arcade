@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bw-arcade-v2';
+const CACHE_NAME = 'bw-arcade-v3';
 const ASSETS = [
   './',
   './index.html',
