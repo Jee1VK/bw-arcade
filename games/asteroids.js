@@ -5,13 +5,20 @@ window.createAsteroidsGame = function createAsteroidsGame(host) {
 
   let ship = { x: W / 2, y: H / 2, vx: 0, vy: 0, angle: -Math.PI / 2 };
   let bullets = [];
-  let rocks = Array.from({ length: 6 }, () => ({
-    x: Math.random() * W,
-    y: Math.random() * H,
-    vx: (Math.random() - 0.5) * 3,
-    vy: (Math.random() - 0.5) * 3,
-    r: 26
-  }));
+  let rocks = Array.from({ length: 6 }, () => {
+    let x, y;
+    do {
+      x = Math.random() * W;
+      y = Math.random() * H;
+    } while (Math.hypot(x - W / 2, y - H / 2) < 120);
+    return {
+      x,
+      y,
+      vx: (Math.random() - 0.5) * 3,
+      vy: (Math.random() - 0.5) * 3,
+      r: 26
+    };
+  });
   let score = 0;
   let over = false;
   let rafId = null;

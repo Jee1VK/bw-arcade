@@ -140,7 +140,15 @@ window.createTetrisGame = function createTetrisGame(host) {
       if (key === 'ArrowDown') drop();
       if (key === 'ArrowUp') {
         const next = rotate(piece.shape);
-        if (!collides(piece.x, piece.y, next)) piece.shape = next;
+        if (!collides(piece.x, piece.y, next)) {
+          piece.shape = next;
+        } else if (!collides(piece.x - 1, piece.y, next)) {
+          piece.x--;
+          piece.shape = next;
+        } else if (!collides(piece.x + 1, piece.y, next)) {
+          piece.x++;
+          piece.shape = next;
+        }
       }
       if (key === 'Space') {
         while (!collides(piece.x, piece.y + 1, piece.shape)) piece.y++;

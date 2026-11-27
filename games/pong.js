@@ -10,6 +10,7 @@ window.createPongGame = function createPongGame(host) {
   let ball = { x: W / 2, y: H / 2, vx: 4.5, vy: 3.2, r: 7 };
   let score = 0;
   let aiScore = 0;
+  let over = false;
   let rafId = null;
   const keys = {};
 
@@ -21,6 +22,7 @@ window.createPongGame = function createPongGame(host) {
   }
 
   function update() {
+    if (over) return;
     if (keys.ArrowUp) playerY -= 6;
     if (keys.ArrowDown) playerY += 6;
     playerY = Math.max(0, Math.min(H - PADDLE_H, playerY));
@@ -64,13 +66,19 @@ window.createPongGame = function createPongGame(host) {
     if (ball.x < 0) {
       aiScore++;
       if (aiScore >= 5) {
-        host.showOverlay('CPU WINS', `Final Score: ${score} - ${aiScore}`);
+        over = true;
+        host.showOverlay('CPU WINS', `Final Score: ${score / 100} - ${aiScore}`);
         return;
       }
       resetBall(1);
     } else if (ball.x > W) {
       score += 100;
       host.setScore(score);
+      if (score >= 500) {
+        over = true;
+        host.showOverlay('YOU WIN!', `Final Score: ${score / 100} - ${aiScore}`);
+        return;
+      }
       resetBall(-1);
     }
   }
@@ -84,6 +92,13 @@ window.createPongGame = function createPongGame(host) {
     for (let y = 0; y < H; y += 24) {
       ctx.fillRect(W / 2 - 2, y, 4, 12);
     }
+
+    // Match score HUD on canvas
+    ctx.fillStyle = '#666666';
+    ctx.font = 'bold 36px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(String(score / 100), W / 2 - 60, 48);
+    ctx.fillText(String(aiScore), W / 2 + 60, 48);
 
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(24, playerY, PADDLE_W, PADDLE_H);

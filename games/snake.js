@@ -13,10 +13,16 @@ window.createSnakeGame = function createSnakeGame(host) {
   let timer = null;
 
   function spawnFood() {
-    return {
-      x: Math.floor(Math.random() * COLS),
-      y: Math.floor(Math.random() * ROWS)
-    };
+    let pos;
+    let tries = 0;
+    do {
+      pos = {
+        x: Math.floor(Math.random() * COLS),
+        y: Math.floor(Math.random() * ROWS)
+      };
+      tries++;
+    } while (tries < 200 && snake.some((s) => s.x === pos.x && s.y === pos.y));
+    return pos;
   }
 
   function step() {

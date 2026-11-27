@@ -114,12 +114,49 @@ window.createMinesweeperGame = function createMinesweeperGame(host) {
     }
   }
 
+  function getCellFromEvent(e) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const x = (e.clientX - rect.left) * scaleX;
+    const y = (e.clientY - rect.top) * scaleY;
+    const c = Math.floor((x - OFFSET_X) / TILE);
+    const r = Math.floor((y - OFFSET_Y) / TILE);
+    if (r >= 0 && r < ROWS && c >= 0 && c < COLS) return { r, c };
+    return null;
+  }
+
+  function onCanvasClick(e) {
+    if (over) return;
+    const pos = getCellFromEvent(e);
+    if (!pos) return;
+    cursor = pos;
+    reveal(pos.r, pos.c);
+    render();
+  }
+
+  function onCanvasContext(e) {
+    e.preventDefault();
+    if (over) return;
+    const pos = getCellFromEvent(e);
+    if (!pos) return;
+    cursor = pos;
+    const cell = grid[pos.r][pos.c];
+    if (!cell.rev) cell.flag = !cell.flag;
+    render();
+  }
+
   return {
     start() {
       init();
+      canvas.addEventListener('click', onCanvasClick);
+      canvas.addEventListener('contextmenu', onCanvasContext);
       render();
     },
-    destroy() {},
+    destroy() {
+      canvas.removeEventListener('click', onCanvasClick);
+      canvas.removeEventListener('contextmenu', onCanvasContext);
+    },
     onKeyDown(key) {
       if (over) return;
       if (key === 'ArrowUp') cursor.r = Math.max(0, cursor.r - 1);

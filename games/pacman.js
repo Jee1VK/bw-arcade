@@ -26,7 +26,7 @@ window.createPacmanGame = function createPacmanGame(host) {
   let ghosts = [
     { x: 9, y: 7, dx: 1, dy: 0 },
     { x: 10, y: 7, dx: -1, dy: 0 },
-    { x: 9, y: 6, dx: 0, dy: -1 }
+    { x: 8, y: 7, dx: 0, dy: -1 }
   ];
   let score = 0;
   let powerTimer = 0;
@@ -75,7 +75,24 @@ window.createPacmanGame = function createPacmanGame(host) {
 
     if (powerTimer > 0) powerTimer--;
 
+    function checkGhostCollision(g) {
+      if (g.x === pac.x && g.y === pac.y) {
+        if (powerTimer > 0) {
+          score += 200;
+          host.setScore(score);
+          g.x = 9;
+          g.y = 7;
+        } else {
+          over = true;
+          host.showOverlay('GAME OVER', `Final Score: ${score}`);
+        }
+      }
+    }
+
     for (const g of ghosts) {
+      checkGhostCollision(g);
+      if (over) break;
+
       const dirs = [
         { dx: 1, dy: 0 },
         { dx: -1, dy: 0 },
@@ -93,17 +110,8 @@ window.createPacmanGame = function createPacmanGame(host) {
         g.y += g.dy;
       }
 
-      if (g.x === pac.x && g.y === pac.y) {
-        if (powerTimer > 0) {
-          score += 200;
-          host.setScore(score);
-          g.x = 9;
-          g.y = 7;
-        } else {
-          over = true;
-          host.showOverlay('GAME OVER', `Final Score: ${score}`);
-        }
-      }
+      checkGhostCollision(g);
+      if (over) break;
     }
 
     if (!over && dotsLeft() === 0) {
