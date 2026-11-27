@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B&W ARCADE — Open Source Monochrome Games</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">■□</span>
+      <h1>B&amp;W ARCADE</h1>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-home" class="btn hidden" aria-label="Back to game menu">← MENU</button>
+      <a class="btn btn-ghost" href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener noreferrer">MIT OPEN SOURCE</a>
+    </div>
+  </header>
+
+  <main id="menu-view" class="menu-view">
+    <section class="hero">
+      <p class="eyebrow">PURE MONOCHROME • ZERO DEPENDENCIES</p>
+      <h2>Simple, Classic Games in Black &amp; White.</h2>
+      <p class="subtitle">Pick a game below. Play with your keyboard or on-screen controls.</p>
+    </section>
+
+    <section class="game-grid" aria-label="Available Games">
+      <article class="game-card" data-game="maze3d">
+        <div class="card-badge">01</div>
+        <h3>3D MAZE</h3>
+        <p>First-person raycasted 3D labyrinth. Navigate the corridors and reach the white exit portal.</p>
+        <div class="card-meta">WASD / Arrows • Easy</div>
+        <button class="btn btn-primary play-btn" data-game="maze3d">PLAY 3D MAZE</button>
+      </article>
+
+      <article class="game-card" data-game="pacman">
+        <div class="card-badge">02</div>
+        <h3>PAC-MAN</h3>
+        <p>Chomp all the dots, grab power pellets, and outsmart the monochrome ghosts.</p>
+        <div class="card-meta">Arrows / WASD • Classic</div>
+        <button class="btn btn-primary play-btn" data-game="pacman">PLAY PAC-MAN</button>
+      </article>
+
+      <article class="game-card" data-game="tetris">
+        <div class="card-badge">03</div>
+        <h3>TETRIS</h3>
+        <p>Stack falling tetrominoes, clear lines, and chase your high score.</p>
+        <div class="card-meta">Arrows + Space • Puzzle</div>
+        <button class="btn btn-primary play-btn" data-game="tetris">PLAY TETRIS</button>
+      </article>
+
+      <article class="game-card" data-game="snake">
+        <div class="card-badge">04</div>
+        <h3>SNAKE</h3>
+        <p>Eat the white blocks, grow longer, and don't hit the walls or yourself.</p>
+        <div class="card-meta">Arrows / WASD • Endless</div>
+        <button class="btn btn-primary play-btn" data-game="snake">PLAY SNAKE</button>
+      </article>
+
+      <article class="game-card" data-game="pong">
+        <div class="card-badge">05</div>
+        <h3>PONG</h3>
+        <p>Classic monochrome table tennis against the CPU. First to 5 wins.</p>
+        <div class="card-meta">Up/Down / Swipe • Arcade</div>
+        <button class="btn btn-primary play-btn" data-game="pong">PLAY PONG</button>
+      </article>
+
+      <article class="game-card" data-game="breakout">
+        <div class="card-badge">06</div>
+        <h3>BREAKOUT</h3>
+        <p>Bounce the ball, shatter all the white bricks, and don't drop it.</p>
+        <div class="card-meta">Left/Right / Swipe • Classic</div>
+        <button class="btn btn-primary play-btn" data-game="breakout">PLAY BREAKOUT</button>
+      </article>
+
+      <article class="game-card" data-game="game2048">
+        <div class="card-badge">07</div>
+        <h3>2048</h3>
+        <p>Slide and merge matching numbers to reach the 2048 tile.</p>
+        <div class="card-meta">Arrows / Swipe • Puzzle</div>
+        <button class="btn btn-primary play-btn" data-game="game2048">PLAY 2048</button>
+      </article>
+
+      <article class="game-card" data-game="flappy">
+        <div class="card-badge">08</div>
+        <h3>FLAPPY</h3>
+        <p>One-tap monochrome flyer. Tap or press Space to thread through pipes.</p>
+        <div class="card-meta">Tap / Space • Endless</div>
+        <button class="btn btn-primary play-btn" data-game="flappy">PLAY FLAPPY</button>
+      </article>
+
+      <article class="game-card" data-game="invaders">
+        <div class="card-badge">09 • 8-BIT</div>
+        <h3>SPACE INVADERS</h3>
+        <p>Classic 8-bit alien wave shooter. Move left/right and blast the fleet.</p>
+        <div class="card-meta">Arrows + Space • 8-Bit</div>
+        <button class="btn btn-primary play-btn" data-game="invaders">PLAY 8-BIT</button>
+      </article>
+
+      <article class="game-card" data-game="asteroids">
+        <div class="card-badge">10 • 16-BIT</div>
+        <h3>ASTEROIDS</h3>
+        <p>16-bit vector space shooter. Rotate, thrust, and shatter drifting rocks.</p>
+        <div class="card-meta">Arrows + Space • 16-Bit</div>
+        <button class="btn btn-primary play-btn" data-game="asteroids">PLAY 16-BIT</button>
+      </article>
+
+      <article class="game-card" data-game="runner32">
+        <div class="card-badge">11 • 32-BIT</div>
+        <h3>32-BIT RUNNER</h3>
+        <p>Fast 32-bit side-scrolling runner with double-jump over monochrome obstacles.</p>
+        <div class="card-meta">Tap / Space • 32-Bit</div>
+        <button class="btn btn-primary play-btn" data-game="runner32">PLAY 32-BIT</button>
+      </article>
+
+      <article class="game-card" data-game="tunnel64">
+        <div class="card-badge">12 • 64-BIT</div>
+        <h3>64-BIT TUNNEL</h3>
+        <p>3D wireframe space tunnel. Steer your ship and dodge incoming 3D blocks.</p>
+        <div class="card-meta">Arrows / D-Pad • 64-Bit</div>
+        <button class="btn btn-primary play-btn" data-game="tunnel64">PLAY 64-BIT</button>
+      </article>
+
+      <article class="game-card" data-game="minesweeper">
+        <div class="card-badge">13 • PUZZLE</div>
+        <h3>MINESWEEPER</h3>
+        <p>Classic 10x10 monochrome minefield. Move cursor and reveal safe tiles.</p>
+        <div class="card-meta">Arrows + Space • Logic</div>
+        <button class="btn btn-primary play-btn" data-game="minesweeper">PLAY MINESWEEPER</button>
+      </article>
+
+      <article class="game-card" data-game="bounce">
+        <div class="card-badge">14 • ARCADE</div>
+        <h3>BOUNCE IT</h3>
+        <p>Vertical monochrome jumper. Bounce higher on platforms without falling.</p>
+        <div class="card-meta">Left/Right / Swipe • Endless</div>
+        <button class="btn btn-primary play-btn" data-game="bounce">PLAY BOUNCE IT</button>
+      </article>
+
+      <article class="game-card" data-game="rpg2d">
+        <div class="card-badge">15 • RPG</div>
+        <h3>2D TILE RPG</h3>
+        <p>Top-down monochrome dungeon. Grab keys (K), defeat slimes (E), reach exit (X).</p>
+        <div class="card-meta">Arrows / D-Pad • Adventure</div>
+        <button class="btn btn-primary play-btn" data-game="rpg2d">PLAY 2D RPG</button>
+      </article>
+    </section>
+  </main>
+
+  <main id="game-view" class="game-view hidden">
+    <div class="hud">
+      <div class="hud-left">
+        <h2 id="game-title">GAME</h2>
+        <span id="game-hint" class="hud-hint">Use Arrow Keys</span>
+      </div>
+      <div class="hud-right">
+        <div class="stat-box">
+          <span class="stat-label">SCORE</span>
+          <span id="hud-score" class="stat-value">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">BEST</span>
+          <span id="hud-best" class="stat-value">0</span>
+        </div>
+        <button id="btn-restart" class="btn">RESTART</button>
+      </div>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="game-canvas" width="640" height="480"></canvas>
+      <div id="overlay" class="overlay hidden">
+        <div class="overlay-box">
+          <h3 id="overlay-title">GAME OVER</h3>
+          <p id="overlay-msg">Press Restart to play again.</p>
+          <button id="btn-overlay-action" class="btn btn-primary">PLAY AGAIN</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="touch-controls" aria-label="On-screen controls">
+      <div class="dpad">
+        <button class="dpad-btn up" data-key="ArrowUp" aria-label="Up">▲</button>
+        <button class="dpad-btn left" data-key="ArrowLeft" aria-label="Left">◀</button>
+        <button class="dpad-btn down" data-key="ArrowDown" aria-label="Down">▼</button>
+        <button class="dpad-btn right" data-key="ArrowRight" aria-label="Right">▶</button>
+      </div>
+      <button class="btn action-btn" data-key="Space" aria-label="Action / Rotate / Drop">ACTION</button>
+    </div>
+  </main>
+
+  <script src="games/maze3d.js"></script>
+  <script src="games/pacman.js"></script>
+  <script src="games/tetris.js"></script>
+  <script src="games/snake.js"></script>
+  <script src="games/pong.js"></script>
+  <script src="games/breakout.js"></script>
+  <script src="games/game2048.js"></script>
+  <script src="games/flappy.js"></script>
+  <script src="games/invaders.js"></script>
+  <script src="games/asteroids.js"></script>
+  <script src="games/runner32.js"></script>
+  <script src="games/tunnel64.js"></script>
+  <script src="games/minesweeper.js"></script>
+  <script src="games/bounce.js"></script>
+  <script src="games/rpg2d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
