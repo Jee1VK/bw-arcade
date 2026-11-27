@@ -94,7 +94,59 @@
     gameView.classList.add('hidden');
     btnHome.classList.add('hidden');
     menuView.classList.remove('hidden');
+    refreshCardBests();
   }
+
+  const CATEGORIES = {
+    maze3d: 'puzzle',
+    pacman: 'classic',
+    tetris: 'puzzle',
+    snake: 'classic',
+    pong: 'classic',
+    breakout: 'classic',
+    game2048: 'puzzle',
+    flappy: 'classic',
+    invaders: 'era',
+    asteroids: 'era',
+    runner32: 'era',
+    tunnel64: 'era',
+    minesweeper: 'puzzle',
+    bounce: 'classic',
+    rpg2d: 'puzzle'
+  };
+
+  function refreshCardBests() {
+    document.querySelectorAll('.game-card').forEach((card) => {
+      const key = card.dataset.game;
+      const best = getBest(key);
+      let badge = card.querySelector('.card-best');
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'card-best';
+        const top = document.createElement('div');
+        top.className = 'card-top';
+        const num = card.querySelector('.card-badge');
+        num.parentNode.insertBefore(top, num);
+        top.appendChild(num);
+        top.appendChild(badge);
+      }
+      badge.textContent = best > 0 ? `BEST ${best}` : '';
+    });
+  }
+
+  document.querySelectorAll('.filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.game-card').forEach((card) => {
+        const cat = CATEGORIES[card.dataset.game];
+        card.classList.toggle('hidden', filter !== 'all' && cat !== filter);
+      });
+    });
+  });
+
+  refreshCardBests();
 
   document.querySelectorAll('.play-btn').forEach((btn) => {
     btn.addEventListener('click', () => startGame(btn.dataset.game));
