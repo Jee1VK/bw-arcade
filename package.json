@@ -1,0 +1,14 @@
+{
+  "name": "bw-arcade",
+  "version": "1.0.0",
+  "description": "15 open-source monochrome games playable offline as PWA, APK, and AAB.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  }
+}

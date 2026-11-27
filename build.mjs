@@ -8,8 +8,12 @@ const distGamesDir = path.join(distDir, 'games');
 fs.rmSync(distDir, { recursive: true, force: true });
 fs.mkdirSync(distGamesDir, { recursive: true });
 
-for (const file of ['index.html', 'styles.css', 'LICENSE', 'README.md', 'DESIGN.md']) {
+for (const file of ['index.html', 'styles.css', 'LICENSE', 'README.md', 'DESIGN.md', 'manifest.webmanifest', 'sw.js']) {
   if (fs.existsSync(file)) fs.copyFileSync(file, path.join(distDir, file));
+}
+
+if (fs.existsSync('icons')) {
+  fs.cpSync('icons', path.join(distDir, 'icons'), { recursive: true });
 }
 
 const obfFlags = '--compact true --control-flow-flattening true --string-array true --string-array-encoding base64 --self-defending true';

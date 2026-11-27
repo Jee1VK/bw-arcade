@@ -1,0 +1,6 @@
+{
+  "appId": "com.bwarcade.app",
+  "appName": "B&W Arcade",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
