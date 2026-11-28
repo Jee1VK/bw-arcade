@@ -75,6 +75,10 @@ window.createBounceGame = function createBounceGame(host) {
       ctx.fillRect(p.x, p.y, p.w, p.h);
     }
     ctx.fillRect(player.x, player.y, player.w, player.h);
+
+    ctx.font = 'bold 14px monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(`LVL ${1 + Math.floor(score / 600)}`, W - 12, 22);
   }
 
   function loop() {

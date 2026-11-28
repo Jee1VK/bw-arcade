@@ -21,7 +21,8 @@ window.createPacmanGame = function createPacmanGame(host) {
     [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
   ];
 
-  const map = BASE_MAP.map((r) => [...r]);
+  let level = 1;
+  let map = BASE_MAP.map((r) => [...r]);
   let pac = { x: 9, y: 11, dx: 0, dy: 0, nextDx: 0, nextDy: 0 };
   let ghosts = [
     { x: 9, y: 7, dx: 1, dy: 0 },
@@ -33,6 +34,20 @@ window.createPacmanGame = function createPacmanGame(host) {
   let over = false;
   let timer = null;
   let mouthOpen = true;
+
+  function nextLevel() {
+    level++;
+    map = BASE_MAP.map((r) => [...r]);
+    pac = { x: 9, y: 11, dx: 0, dy: 0, nextDx: 0, nextDy: 0 };
+    ghosts = [
+      { x: 9, y: 7, dx: 1, dy: 0 },
+      { x: 10, y: 7, dx: -1, dy: 0 },
+      { x: 8, y: 7, dx: 0, dy: -1 }
+    ];
+    powerTimer = 0;
+    if (timer) clearInterval(timer);
+    timer = setInterval(step, Math.max(95, 160 - (level - 1) * 15));
+  }
 
   function canMove(x, y) {
     return map[y]?.[x] !== 1;
@@ -115,8 +130,7 @@ window.createPacmanGame = function createPacmanGame(host) {
     }
 
     if (!over && dotsLeft() === 0) {
-      over = true;
-      host.showOverlay('YOU WIN!', `All dots cleared! Score: ${score}`);
+      nextLevel();
     }
 
     render();

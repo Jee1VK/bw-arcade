@@ -105,6 +105,12 @@ window.create2048Game = function create2048Game(host) {
         }
       }
     }
+
+    const maxTile = Math.max(...grid.flat());
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 14px monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(`TIER ${maxTile}`, canvas.width - 12, 22);
   }
 
   return {

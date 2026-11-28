@@ -3,26 +3,28 @@ window.createAsteroidsGame = function createAsteroidsGame(host) {
   const W = canvas.width;
   const H = canvas.height;
 
+  let level = 1;
   let ship = { x: W / 2, y: H / 2, vx: 0, vy: 0, angle: -Math.PI / 2 };
   let bullets = [];
-  let rocks = Array.from({ length: 6 }, () => {
-    let x, y;
-    do {
-      x = Math.random() * W;
-      y = Math.random() * H;
-    } while (Math.hypot(x - W / 2, y - H / 2) < 120);
-    return {
-      x,
-      y,
-      vx: (Math.random() - 0.5) * 3,
-      vy: (Math.random() - 0.5) * 3,
-      r: 26
-    };
-  });
+  let rocks = [];
   let score = 0;
   let over = false;
   let rafId = null;
   const keys = {};
+
+  function spawnSector(lvl) {
+    level = lvl;
+    const count = 4 + lvl * 2;
+    const spd = 2.5 + lvl * 0.4;
+    rocks = Array.from({ length: count }, () => {
+      let x, y;
+      do {
+        x = Math.random() * W;
+        y = Math.random() * H;
+      } while (Math.hypot(x - ship.x, y - ship.y) < 120);
+      return { x, y, vx: (Math.random() - 0.5) * spd, vy: (Math.random() - 0.5) * spd, r: 26 };
+    });
+  }
 
   function wrap(obj) {
     if (obj.x < 0) obj.x += W;
@@ -56,21 +58,14 @@ window.createAsteroidsGame = function createAsteroidsGame(host) {
     ship.y += ship.vy;
     wrap(ship);
 
-    bullets.forEach((b) => {
-      b.x += b.vx;
-      b.y += b.vy;
-      b.life--;
-      wrap(b);
-    });
+    bullets.forEach((b) => { b.x += b.vx; b.y += b.vy; b.life--; wrap(b); });
     bullets = bullets.filter((b) => b.life > 0);
 
     for (const r of rocks) {
-      r.x += r.vx;
-      r.y += r.vy;
-      wrap(r);
+      r.x += r.vx; r.y += r.vy; wrap(r);
       if (Math.hypot(r.x - ship.x, r.y - ship.y) < r.r + 10) {
         over = true;
-        host.showOverlay('GAME OVER', `Ship destroyed! Score: ${score}`);
+        host.showOverlay('GAME OVER', `Sector ${level} • Score: ${score}`);
       }
     }
 
@@ -79,10 +74,7 @@ window.createAsteroidsGame = function createAsteroidsGame(host) {
       let hit = false;
       for (const b of bullets) {
         if (Math.hypot(r.x - b.x, r.y - b.y) < r.r) {
-          hit = true;
-          b.life = 0;
-          score += 50;
-          host.setScore(score);
+          hit = true; b.life = 0; score += 50; host.setScore(score);
           if (r.r > 14) {
             nextRocks.push(
               { x: r.x, y: r.y, vx: r.vx + 1.2, vy: r.vy - 1, r: r.r / 2 },
@@ -96,58 +88,44 @@ window.createAsteroidsGame = function createAsteroidsGame(host) {
     }
     rocks = nextRocks;
 
-    if (rocks.length === 0) {
-      over = true;
-      host.showOverlay('YOU WIN!', `All asteroids cleared! Score: ${score}`);
-    }
+    if (rocks.length === 0) spawnSector(level + 1);
   }
 
   function render() {
     ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, W, H);
 
-    // Ship
     ctx.save();
     ctx.translate(ship.x, ship.y);
     ctx.rotate(ship.angle);
     ctx.strokeStyle = '#FFFFFF';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(14, 0);
-    ctx.lineTo(-10, -9);
-    ctx.lineTo(-6, 0);
-    ctx.lineTo(-10, 9);
+    ctx.moveTo(14, 0); ctx.lineTo(-10, -9); ctx.lineTo(-6, 0); ctx.lineTo(-10, 9);
     ctx.closePath();
     ctx.stroke();
     ctx.restore();
 
-    // Bullets
     ctx.fillStyle = '#FFFFFF';
     for (const b of bullets) ctx.fillRect(b.x - 2, b.y - 2, 4, 4);
 
-    // Rocks
     ctx.strokeStyle = '#FFFFFF';
     ctx.lineWidth = 2;
     for (const r of rocks) {
-      ctx.beginPath();
-      ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2); ctx.stroke();
     }
+
+    ctx.font = 'bold 14px monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(`SECTOR ${level}`, W - 12, 22);
   }
 
-  function loop() {
-    update();
-    render();
-    rafId = requestAnimationFrame(loop);
-  }
+  function loop() { update(); render(); rafId = requestAnimationFrame(loop); }
 
   return {
-    start() { rafId = requestAnimationFrame(loop); },
+    start() { spawnSector(1); rafId = requestAnimationFrame(loop); },
     destroy() { if (rafId) cancelAnimationFrame(rafId); },
-    onKeyDown(key) {
-      keys[key] = true;
-      if (key === 'Space') shoot();
-    },
+    onKeyDown(key) { keys[key] = true; if (key === 'Space') shoot(); },
     onKeyUp(key) { keys[key] = false; }
   };
 };

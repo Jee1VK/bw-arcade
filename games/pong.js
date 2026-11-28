@@ -101,6 +101,11 @@ window.createPongGame = function createPongGame(host) {
     ctx.fillText(String(aiScore), W / 2 + 60, 48);
 
     ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 14px monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(`ROUND ${1 + Math.floor((score / 100 + aiScore) / 2)}`, W - 12, 22);
+
+    ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(24, playerY, PADDLE_W, PADDLE_H);
     ctx.fillRect(W - 24 - PADDLE_W, aiY, PADDLE_W, PADDLE_H);
     ctx.fillRect(ball.x - ball.r, ball.y - ball.r, ball.r * 2, ball.r * 2);

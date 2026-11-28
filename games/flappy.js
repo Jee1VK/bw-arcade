@@ -20,8 +20,8 @@ window.createFlappyGame = function createFlappyGame(host) {
     bird.vy += 0.35;
     bird.y += bird.vy;
 
-    if (frame % 95 === 0) {
-      const gap = 135;
+    if (frame % Math.max(60, 95 - Math.floor(score / 50) * 6) === 0) {
+      const gap = Math.max(95, 135 - Math.floor(score / 50) * 6);
       const topH = 60 + Math.random() * (H - gap - 120);
       pipes.push({ x: W, topH, gap, passed: false });
     }
@@ -62,6 +62,10 @@ window.createFlappyGame = function createFlappyGame(host) {
     }
 
     ctx.fillRect(bird.x, bird.y, bird.size, bird.size);
+
+    ctx.font = 'bold 14px monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(`LVL ${1 + Math.floor(score / 50)}`, W - 12, 22);
   }
 
   function loop() {

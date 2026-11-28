@@ -76,6 +76,10 @@ window.createRunner32Game = function createRunner32Game(host) {
     for (const o of obstacles) {
       ctx.fillRect(o.x, o.y, o.w, o.h);
     }
+
+    ctx.font = 'bold 14px monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(`LVL ${1 + Math.floor(score / 150)}`, W - 12, 22);
   }
 
   function loop() {

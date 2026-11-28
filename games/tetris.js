@@ -18,6 +18,7 @@ window.createTetrisGame = function createTetrisGame(host) {
   const board = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
   let piece = null;
   let score = 0;
+  let level = 1;
   let over = false;
   let timer = null;
 
@@ -70,6 +71,12 @@ window.createTetrisGame = function createTetrisGame(host) {
     if (lines > 0) {
       score += lines * 100;
       host.setScore(score);
+      const nextLvl = 1 + Math.floor(score / 400);
+      if (nextLvl > level) {
+        level = nextLvl;
+        if (timer) clearInterval(timer);
+        timer = setInterval(drop, Math.max(120, 450 - (level - 1) * 45));
+      }
     }
   }
 
@@ -122,6 +129,11 @@ window.createTetrisGame = function createTetrisGame(host) {
         });
       });
     }
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 14px monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(`LVL ${level}`, canvas.width - 12, 22);
   }
 
   return {

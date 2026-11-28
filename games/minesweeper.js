@@ -2,7 +2,8 @@ window.createMinesweeperGame = function createMinesweeperGame(host) {
   const { canvas, ctx } = host;
   const ROWS = 10;
   const COLS = 10;
-  const MINES = 12;
+  let level = 1;
+  let totalScore = 0;
   const TILE = 40;
   const OFFSET_X = (canvas.width - COLS * TILE) / 2;
   const OFFSET_Y = (canvas.height - ROWS * TILE) / 2;
@@ -11,13 +12,17 @@ window.createMinesweeperGame = function createMinesweeperGame(host) {
   let cursor = { r: 0, c: 0 };
   let over = false;
   let revealedCount = 0;
+  let currentMines = 12;
 
-  function init() {
+  function init(lvl = 1) {
+    level = lvl;
+    currentMines = Math.min(30, 10 + lvl * 4);
+    revealedCount = 0;
     grid = Array.from({ length: ROWS }, () =>
       Array.from({ length: COLS }, () => ({ mine: false, rev: false, flag: false, adj: 0 }))
     );
     let placed = 0;
-    while (placed < MINES) {
+    while (placed < currentMines) {
       const r = Math.floor(Math.random() * ROWS);
       const c = Math.floor(Math.random() * COLS);
       if (!grid[r][c].mine) {
@@ -44,11 +49,12 @@ window.createMinesweeperGame = function createMinesweeperGame(host) {
     if (!cell || cell.rev || cell.flag || over) return;
     cell.rev = true;
     revealedCount++;
-    host.setScore(revealedCount * 10);
+    totalScore += 10;
+    host.setScore(totalScore);
 
     if (cell.mine) {
       over = true;
-      host.showOverlay('BOOM!', 'You hit a mine!');
+      host.showOverlay('BOOM!', `Level ${level} • Score: ${totalScore}`);
       render();
       return;
     }
@@ -61,9 +67,9 @@ window.createMinesweeperGame = function createMinesweeperGame(host) {
       }
     }
 
-    if (revealedCount === ROWS * COLS - MINES) {
-      over = true;
-      host.showOverlay('CLEARED!', `All mines avoided! Score: ${revealedCount * 10}`);
+    if (revealedCount === ROWS * COLS - currentMines) {
+      init(level + 1);
+      render();
     }
   }
 

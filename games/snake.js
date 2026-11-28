@@ -9,6 +9,7 @@ window.createSnakeGame = function createSnakeGame(host) {
   let nextDir = { x: 1, y: 0 };
   let food = spawnFood();
   let score = 0;
+  let level = 1;
   let over = false;
   let timer = null;
 
@@ -46,6 +47,12 @@ window.createSnakeGame = function createSnakeGame(host) {
     if (head.x === food.x && head.y === food.y) {
       score += 10;
       host.setScore(score);
+      const nextLvl = 1 + Math.floor(score / 50);
+      if (nextLvl > level) {
+        level = nextLvl;
+        if (timer) clearInterval(timer);
+        timer = setInterval(step, Math.max(55, 110 - (level - 1) * 10));
+      }
       food = spawnFood();
     } else {
       snake.pop();
@@ -67,6 +74,11 @@ window.createSnakeGame = function createSnakeGame(host) {
       ctx.fillStyle = idx === 0 ? '#FFFFFF' : '#CCCCCC';
       ctx.fillRect(seg.x * GRID + 1, seg.y * GRID + 1, GRID - 2, GRID - 2);
     });
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 14px monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(`LVL ${level}`, canvas.width - 12, 22);
   }
 
   return {

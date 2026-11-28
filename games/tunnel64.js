@@ -31,7 +31,7 @@ window.createTunnel64Game = function createTunnel64Game(host) {
     }
 
     for (const b of blocks) {
-      b.z -= 0.14;
+      b.z -= 0.14 + Math.floor(score / 200) * 0.025;
       if (b.z <= 0.35 && b.z > 0.05) {
         if (Math.abs(b.x - shipX) < 0.28 && Math.abs(b.y - shipY) < 0.28) {
           over = true;
@@ -77,6 +77,10 @@ window.createTunnel64Game = function createTunnel64Game(host) {
     const py = H / 2 + shipY * (H / 2 - 40);
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(px - 10, py - 10, 20, 20);
+
+    ctx.font = 'bold 14px monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(`LVL ${1 + Math.floor(score / 200)}`, W - 12, 22);
   }
 
   function loop() {
